@@ -26,3 +26,4 @@ The header format:
   - the contig name, followed by a '=' and it's index position in the reference
 
 For lookup we perform something like the following:
+![FlashFrySearch](https://raw.githubusercontent.com/aaronmck/DeepFry/master/images/document_format.png)
