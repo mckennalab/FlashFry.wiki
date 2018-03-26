@@ -1,0 +1,9 @@
+# Command line options
+
+Modules are chosen using the `--analysis` option. Three analysis modules are currently supported:
+- `index`
+- `discover`
+- `score`
+
+The first, `index` creates an off-target database from the reference genome of interest. `discover` takes a candidate region of interest as a FASTA file and discovers CRISPR guide candidates. Lastly `score` produces on and off-target activity scores using schemes developed by the genomics community. Each module's options are detailed in the above links.
+
