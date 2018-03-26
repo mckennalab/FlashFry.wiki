@@ -69,5 +69,5 @@ summary(score.tbl)
  (Other)               :  3                       
 ```
 
-You can look at many other score or factors to select targets and then design guides against sequences of interest in _MYC_. 
+You can look at many other score or factors to select targets and then design guides against sequences of interest in _MYC_. Generally, this means coming to some balance of on and off-target scores, avoiding these dangerous targets/guides, and looking at how your targets overlap your regions of interest in the gene(s).
 
