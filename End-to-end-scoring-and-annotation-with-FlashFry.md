@@ -1,6 +1,10 @@
 ## Overview
 
-In this tutorial, we'll walk through the full process of scoring and annotation for a candidate region of the human genome. Many of the steps here take a significantly longer time than the quickstart tutorial, but it allows you to walk through the full FlashFry process on real data. We'll use FlashFry to score the _MYC_ protein coding region, including its up and downstream regions. We'll then annotate this will ChromHMM annotations, and look at the distribution of scores we get back to design a potential knockout. 
+In this tutorial, we'll walk through the full process of scoring and annotation for a candidate region of the human genome. Many of the steps here take a significantly longer time than the quickstart tutorial, but this tutorial allows you to walk through the full FlashFry process on real data. 
+
+We'll use FlashFry to score the _MYC_ protein coding region, including its up and downstream regions. We'll then annotate this will ChromHMM annotations, and look at the distribution of scores we get back in R, and create a custom BED track to load into the UCSC Genome Browser.
+
+## Index your genome
 
 First, you'll want to index a copy of the human genome. We'll be working with `hg38.fa`. This takes about an hour and a half on my Google cloud machine. 
 
@@ -51,7 +55,7 @@ chr8    127734434       127741477       hg38_knownGene_uc022bbe.2
 ```
 This BED file has the genome location in the standard tab-separated BED format, followed by the first space-separated chromosome name from our FASTA file, in this case, hg38_knownGene_uc022bbe.2. With this file, our targets will all be remapped by FlashFry to their in-genome location. 
 
-# Load up table in R and score
+## Load up table in R and find the best candidates
 
 We can now load our table into R and look at some characteristics of the data. The table output is fully compatible with `read.delim` in R., For instance, we can load up the candidate targets and look at the 'dangerous' annotation, indicating targets that may be hard to clone, express, or are seen more than once in the genome. 
 
@@ -70,6 +74,8 @@ summary(score.tbl)
 ```
 
 You can look at many other score or factors to select targets and then design guides against sequences of interest in _MYC_. Generally, this means coming to some balance of on and off-target scores, avoiding these dangerous targets/guides, and looking at how your targets overlap your regions of interest in the gene(s).
+
+## Create a BED file as a custom track in UCSC
 
 This can now be loaded into the UCSC genome browser by cutting the file into something that looks like a standard BED file:
 
