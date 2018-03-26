@@ -27,6 +27,7 @@ Here we find 1206 potential Cas9 targets in the approximately 7K _MYC_ sequence,
 
 ## Scoring
 
+Here we're interested in scoring our discovered sites with a variety of public metrics, as well as annotating our discovered sites with a BED file. In this case, we'll use the [ChromHMM 12878 annotations](http://hgdownload.soe.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeBroadHmm/), but you could really use any BED file you'd like. The code currently just uses the BED name column (the 4th column) as the annotation name.
 ```
 java -Xmx4g -jar FlashFry-assembly-1.7.8.jar \
  --analysis score \
@@ -48,7 +49,25 @@ From which we can make a simple BED file that maps our region to the genome:
 ```
 chr8    127734434       127741477       hg38_knownGene_uc022bbe.2
 ```
-This BED file has the genome location in the standard tab-separated BED format, followed by the first space-separated chromosome name from our FASTA file, in this case, hg38_knownGene_uc022bbe.2. With this file, our targets will all be remapped to their in-genome location. 
+This BED file has the genome location in the standard tab-separated BED format, followed by the first space-separated chromosome name from our FASTA file, in this case, hg38_knownGene_uc022bbe.2. With this file, our targets will all be remapped by FlashFry to their in-genome location. 
 
+# Load up table in R and score
 
+We can now load our table into R and look at some characteristics of the data. The table output is fully compatible with `read.delim` in R., For instance, we can load up the candidate targets and look at the 'dangerous' annotation, indicating targets that may be hard to clone, express, or are seen more than once in the genome. 
+
+```
+score.tbl = read.delim("myc.fasta.sites.scored")
+summary(score.tbl)
+...
+                dangerous_GC dangerous_polyT  dangerous_in_genome
+ NONE                  :946   NONE :1059      IN_GENOME=1:1131    
+ GC_0.782608695652174  : 99   PolyT:  73      IN_GENOME=6:   1    
+ GC_0.8260869565217391 : 40                                       
+ GC_0.8695652173913043 : 25                                       
+ GC_0.9130434782608695 : 17                                       
+ GC_0.17391304347826086:  2                                       
+ (Other)               :  3                       
+```
+
+You can look at many other score or factors to select targets and then design guides against sequences of interest in _MYC_. 
 
