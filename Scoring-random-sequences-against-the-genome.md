@@ -1,6 +1,6 @@
 # Score random sequences
 
-In this mini-tutorial, we'll generate some random CRISPR sequences, and score them against the genome. There are a couple of reasons you might want to do something like this. Maybe you want control guides that you know aren't going to hit genes in the species of interest, or maybe you're making an array of sequences for something like our GESTALT lineage tracing effort. Most 20mers won't be an exact hit against the genome (just by chance), but there is a much higher probability that you'll have significant off-targets, so it's worth checking. Regardless of the reason, all of this can be done using FlashFry and the command line. The general steps go like this:
+In this mini-tutorial, we'll generate some random CRISPR sequences, and score them against the genome of interest (in this case we'll use the human HG38 genome). There are a couple of reasons you might want to do something like this. Maybe you want some control guides that you know aren't going to hit important (or any) genes in your genome, or maybe you're making an array of sequences for something like our GESTALT lineage tracing effort. Most 20mers won't be an exact hit against the genome (just by chance), but there is a much higher probability that you'll have significant off-targets, so it's worth checking. Regardless of the reason, all of this can be done using FlashFry and the command line. The general steps go like this:
 
 1. Index your genome with FlashFry (if you haven't already)
 2. Generate a number of random sequences
