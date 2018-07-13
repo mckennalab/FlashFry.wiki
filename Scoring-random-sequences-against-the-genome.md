@@ -44,13 +44,13 @@ java -Xmx4g -jar FlashFry-assembly-1.8.2.jar \
 
 ## Scoring
 
-Now we want to take these off-target scores and use them to tally aggregate scores for each target. This will be combined with on-taget metrics and other design checks to find good targets:
+Now we want to take these off-target scores and use them to tally aggregate scores for each target. This will be combined with on-target metrics and other design checks to find good targets:
 ```
 java -Xmx4g -jar FlashFry-assembly-1.8.2.jar \
  --analysis score \
  --input 5000_guides.fasta.off_targets \
  --output 5000_guides.fasta.off_targets.scores \
- --scoringMetrics doench2014ontarget,doench2016cfd,dangerous,hsu2013,minot\
+ --scoringMetrics doench2014ontarget,doench2016cfd,dangerous,hsu2013,minot \
  --database hg38
 ```
 
