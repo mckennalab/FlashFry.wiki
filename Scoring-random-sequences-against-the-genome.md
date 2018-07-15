@@ -21,13 +21,17 @@ java -Xmx6000m -jar FlashFry-assembly-<verison>.jar \
 ```
 
 ## Generate random sequences
-Now we need random guides that we can score. We can do this using the using FlashFry's random generator function. Here we'll generate 5000 random sequences, which should be plenty for most applications. 
+Now we need random guides that we can score. We can do this using the using FlashFry's random generator function. Here we'll generate 5000 random sequences, which should be plenty for most applications. We'll add 10 bases of random sequence context on each side (which is required for some on-target scoring metrics), and we'll exclude generated sequences that contain more than one PAM (--onlyUnidirectional):
 ```
 java -jar FlashFry-assembly-<verison>.jar \
 --analysis random \
 --outputFile 5000_guides.fasta \
 --enzyme spcas9ngg \
---randomCount 5000
+--randomCount 5000 \
+--sequenceContextLeft 10 \
+--sequenceContextRight 10 \
+--onlyUnidirectional
+
 ```
 
 ## Off-target discovery
