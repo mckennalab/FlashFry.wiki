@@ -9,10 +9,10 @@ In this mini-tutorial, we'll generate some random CRISPR sequences, and score th
 
 ## Index your genome
 
-First, you'll want to index a copy of the human genome. We'll be working with `hg38.fa`. This takes about an hour and a half on my Google cloud instance to make the index. In the rest of this tutorial we'll use FlashFry version 1.8.2, but this should work for any recent version (and future versions) of FlashFry, or at least look really similar. 
+First, you'll want to index a copy of the human genome. We'll be working with `hg38.fa`. This takes about an hour and a half on my Google cloud instance to make the index. In the rest of this tutorial we'll use FlashFry version 1.8.3, but this should work for this version (and future versions) of FlashFry, or at least look really similar. 
 
 ```
-java -Xmx6000m -jar FlashFry-assembly-<verison>.jar \
+java -Xmx6000m -jar FlashFry-assembly-<version>.jar \
 --analysis index \
 --tmpLocation ./tmp \
 --database hg38 \
@@ -23,7 +23,7 @@ java -Xmx6000m -jar FlashFry-assembly-<verison>.jar \
 ## Generate random sequences
 Now we need random guides that we can score. We can do this using the using FlashFry's random generator function. Here we'll generate 5000 random sequences, which should be plenty for most applications. We'll add 10 bases of random sequence context on each side (which is required for some on-target scoring metrics), and we'll exclude generated sequences that contain more than one PAM (--onlyUnidirectional):
 ```
-java -jar FlashFry-assembly-<verison>.jar \
+java -jar FlashFry-assembly-<version>.jar \
 --analysis random \
 --outputFile 5000_guides.fasta \
 --enzyme spcas9ngg \
@@ -39,7 +39,7 @@ java -jar FlashFry-assembly-<verison>.jar \
 Now we want to find any off-targets for these random guides against the genome of interest. We'll use the human index we've created with the random guide FASTA from the last step. The command will look like this:
 
 ```
-java -Xmx4g -jar FlashFry-assembly-<verison>.jar \
+java -Xmx4g -jar FlashFry-assembly-<version>.jar \
  --analysis discover \
  --database hg38 \
  --fasta 5000_guides.fasta \
@@ -50,7 +50,7 @@ java -Xmx4g -jar FlashFry-assembly-<verison>.jar \
 
 Now we want to take these off-target scores and use them to tally aggregate scores for each target. This will be combined with on-target metrics and other design checks to find good targets:
 ```
-java -Xmx4g -jar FlashFry-assembly-<verison>.jar \
+java -Xmx4g -jar FlashFry-assembly-<version>.jar \
  --analysis score \
  --input 5000_guides.fasta.off_targets \
  --output 5000_guides.fasta.off_targets.scores \
