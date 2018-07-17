@@ -4,7 +4,7 @@
 - `input (required)` - the input file produced by the `discover` module
 - `output (required)` - the scored output file
 - `database (required)` - the database of off-target sequences for the genome of interest
-- `maxMismatch (required)` - the maximum number of mismatches in off-targets to consider. This is a way to filter down the mismatch list considered in the `discover` module output (say you ran that with 5 mismatches considered in `discover`, but now you only want to consider 3)
+- `maxMismatch (optional)` - the maximum number of mismatches in off-targets to consider. This is a way to filter down the mismatch list considered in the `discover` module output (say you ran that with 5 mismatches considered in `discover`, but now you only want to consider 3)
 - `scoringMetrics (required)` - which scoring metrics to apply. See below for the supported scoring options.
 
 # Scoring methods
