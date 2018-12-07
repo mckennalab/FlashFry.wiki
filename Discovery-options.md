@@ -1,5 +1,5 @@
 
-### --analysis discover
+### The discover module
 
 - `fasta (required)` - the input fasta file you'd like to discover target sequences in
 - `database (required)` - the database of off-target sequences for the genome of interest
