@@ -1,5 +1,5 @@
 
-### --analysis index
+### index module
 
 - `reference (required)` - the input fasta reference file you'd like to discover off-target sequences in
 - `database (required)` - the output database file to generate
