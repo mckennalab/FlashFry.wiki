@@ -10,7 +10,7 @@ First, you'll want to index a copy of the human genome. We'll be working with `h
 
 ```
 java -Xmx6000m -jar FlashFry-assembly-<version_number_here>.jar \
---analysis index \
+index \
 --tmpLocation ./tmp \
 --database hg38_database \
 --reference ../genome/hg38.fa \
@@ -21,7 +21,7 @@ Now we need a region to score. Here I've pulled the 5' UTR, coding, and 3' regio
 
 ```
 java -Xmx4g -jar FlashFry-assembly-<version_number_here>.jar \
- --analysis discover \
+discover \
  --database ../hg38_database \
  --fasta myc.fasta \
  --output myc.fasta.sites
@@ -34,7 +34,7 @@ Here we find 1206 potential Cas9 targets in the approximately 7K _MYC_ sequence,
 Here we're interested in scoring our discovered sites with a variety of public metrics, as well as annotating our discovered sites with a BED file. In this case, we'll use the [ChromHMM 12878 annotations](http://hgdownload.soe.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeBroadHmm/), but you could really use any BED file you'd like. The code currently just uses the BED name column (the 4th column) as the annotation name.
 ```
 java -Xmx4g -jar FlashFry-assembly-<version_number_here>.jar \
- --analysis score \
+score \
  --input myc.fasta.sites \
  --output myc.fasta.sites.scored \
  --scoringMetrics doench2014ontarget,doench2016cfd,dangerous,hsu2013,minot,bedannotator \
