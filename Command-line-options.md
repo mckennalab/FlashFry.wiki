@@ -1,6 +1,6 @@
 # Command line options
 
-Modules are chosen using the `--analysis` option. Three analysis modules are currently supported, and are generally run in this order:
+Modules are chosen as the first option supplied to FlashFry. Three analysis modules are currently supported, and are generally run in this order:
 - [index](https://github.com/aaronmck/FlashFry/wiki/Index-options)
 - [discover](https://github.com/aaronmck/FlashFry/wiki/Discovery-options)
 - [score](https://github.com/aaronmck/FlashFry/wiki/Site-scoring)
