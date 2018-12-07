@@ -13,7 +13,7 @@ First, you'll want to index a copy of the human genome. We'll be working with `h
 
 ```
 java -Xmx6000m -jar FlashFry-assembly-<version>.jar \
---analysis index \
+index \
 --tmpLocation ./tmp \
 --database hg38 \
 --reference hg38.fa \
@@ -24,7 +24,7 @@ java -Xmx6000m -jar FlashFry-assembly-<version>.jar \
 Now we need random guides that we can score. We can do this using the using FlashFry's random generator function. Here we'll generate 5000 random sequences, which should be plenty for most applications. We'll add 10 bases of random sequence context on each side (which is required for some on-target scoring metrics), and we'll exclude generated sequences that contain more than one PAM (--onlyUnidirectional):
 ```
 java -jar FlashFry-assembly-<version>.jar \
---analysis random \
+random \
 --outputFile 5000_guides.fasta \
 --enzyme spcas9ngg \
 --randomCount 5000 \
@@ -40,7 +40,7 @@ Now we want to find any off-targets for these random guides against the genome o
 
 ```
 java -Xmx4g -jar FlashFry-assembly-<version>.jar \
- --analysis discover \
+ discover \
  --database hg38 \
  --fasta 5000_guides.fasta \
  --output 5000_guides.fasta.off_targets
@@ -51,7 +51,7 @@ java -Xmx4g -jar FlashFry-assembly-<version>.jar \
 Now we want to take these off-target scores and use them to tally aggregate scores for each target. This will be combined with on-target metrics and other design checks to find good targets:
 ```
 java -Xmx4g -jar FlashFry-assembly-<version>.jar \
- --analysis score \
+ score \
  --input 5000_guides.fasta.off_targets \
  --output 5000_guides.fasta.off_targets.scores \
  --scoringMetrics doench2014ontarget,doench2016cfd,dangerous,hsu2013,minot \
