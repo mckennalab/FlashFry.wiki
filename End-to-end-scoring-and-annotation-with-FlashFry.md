@@ -17,7 +17,7 @@ index \
 --enzyme spcas9ngg
 ```
 ## Discovering sites in the _MYC_ coding region 
-Now we need a region to score. Here I've pulled the 5' UTR, coding, and 3' region of the _MYC_ gene using the [UCSC genome browser](https://genome.ucsc.edu/cgi-bin/hgc?hgsid=661569967_1JaAYrAJBCPz6pMt0PDveP0Irm6y&g=htcDnaNearGene&i=uc022bbe.2&c=chr8&l=127735433&r=127740477&o=knownGene&hgSeq.promoter=on&boolshad.hgSeq.promoter=0&hgSeq.promoterSize=1000&hgSeq.utrExon5=on&boolshad.hgSeq.utrExon5=0&hgSeq.cdsExon=on&boolshad.hgSeq.cdsExon=0&hgSeq.utrExon3=on&boolshad.hgSeq.utrExon3=0&hgSeq.intron=on&boolshad.hgSeq.intron=0&hgSeq.downstream=on&boolshad.hgSeq.downstream=0&hgSeq.downstreamSize=1000&hgSeq.granularity=gene&hgSeq.padding5=0&hgSeq.padding3=0&boolshad.hgSeq.splitCDSUTR=0&hgSeq.casing=exon&boolshad.hgSeq.maskRepeats=0&hgSeq.repMasking=lower&submit=submit) as a fasta file. This would be the same procedure for any other gene of interest. The first FlashFry step is to find sites within this region:
+Now we need a region to score. Here I've pulled the genomic region of the _MYC_ gene using the [UCSC genome browser](https://github.com/mckennalab/FlashFry/tree/master/test_data) which I've deposited as a fasta file in the test data folder. This process would be the same procedure for any other gene of interest. The first FlashFry step is to find sites within this region:
 
 ```
 java -Xmx4g -jar FlashFry-assembly-<version_number_here>.jar \
@@ -31,7 +31,7 @@ Here we find 1206 potential Cas9 targets in the approximately 7K _MYC_ sequence,
 
 ## Scoring
 
-Here we're interested in scoring our discovered sites with a variety of public metrics, as well as annotating our discovered sites with a BED file. In this case, we'll use the [ChromHMM 12878 annotations](http://hgdownload.soe.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeBroadHmm/), but you could really use any BED file you'd like. The code currently just uses the BED name column (the 4th column) as the annotation name.
+Here we're interested in scoring our discovered sites with a variety of public metrics, as well as annotating our discovered sites with a BED file. In this case, we'll use the [ChromHMM annotations](https://github.com/mckennalab/FlashFry/tree/master/test_data) available in the test data folder, but you could really use any BED file you'd like. The code currently just uses the BED name column (the 4th column) as the annotation name.
 ```
 java -Xmx4g -jar FlashFry-assembly-<version_number_here>.jar \
 score \
@@ -42,18 +42,11 @@ score \
 --inputAnnotationBed chromeHMM:wgEncodeAwgSegmentationChromhmmGm12878.bed \
 --transformPositions mapping.bed
 ```
-Here we needed to design a mapping file (`mapping.bed`) that tells FlashFry how to map the chromosomes from our FASTA file, hg38_knownGene_uc022bbe.2, to its location within the human genome. For this to work, there has to be a one-to-one mapping of the sequences we scanned to a location in the genome. In our case this is true, and the sequence header from UCSC actually has all of the information we need. Our fasta header is:
+Here we needed to design a mapping file (`mapping.bed`) that tells FlashFry how to map the chromosomes from our FASTA file, hg38_dna, to its location within the human genome. For this to work, there has to be a one-to-one mapping of the sequences we scanned to a location in the genome. In our case this is true, and we can map hg38_dna tag to the correct region of chr8. A simple bed file named mapping.bed can be found in the [test_data folder](https://github.com/mckennalab/FlashFry/tree/master/test_data)
 
 ```
->hg38_knownGene_uc022bbe.2 range=chr8:127734434-127741477 5'pad=0 3'pad=0 strand=+ repeatMasking=none
-```
-
-From which we can make a simple BED file that maps our region to the genome:
-
-```
-chr8    127734434       127741477       hg38_knownGene_uc022bbe.2
-```
-This BED file has the genome location in the standard tab-separated BED format, followed by the first space-separated chromosome name from our FASTA file, in this case, hg38_knownGene_uc022bbe.2. With this file, our targets will all be remapped by FlashFry to their in-genome location. 
+chr8    127734434       127741477       hg38_dna``
+This BED file has the genome location in the standard tab-separated BED format, followed by the first space-separated chromosome name from our FASTA file, in this case, hg38_dna. With this file, our targets will all be remapped by FlashFry to their in-genome location. 
 
 ## Load up table in R and find the best candidates
 
