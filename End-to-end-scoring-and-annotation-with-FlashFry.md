@@ -31,7 +31,7 @@ Here we find 1206 potential Cas9 targets in the approximately 7K _MYC_ sequence,
 
 ## Scoring
 
-Here we're interested in scoring our discovered sites with a variety of public metrics, as well as annotating our discovered sites with a BED file. In this case, we'll use the [ChromHMM annotations](https://github.com/mckennalab/FlashFry/tree/master/test_data) available in the test data folder, but you could really use any BED file you'd like. The code currently just uses the BED name column (the 4th column) as the annotation name.
+Here we're interested in scoring our discovered sites with a variety of public metrics, as well as annotating our discovered sites with a BED file. In this case, we'll use the [ChromHMM annotations](https://github.com/mckennalab/FlashFry/tree/master/test_data) available in the test data folder, but you could really use any BED file you'd like. If you pull the wgEncodeBroadHmmGm12878HMM.bed.gz file you'll have to unzip it first with gunzip. FlashFry currently just uses the BED name column (the 4th column) as the annotation name.
 ```
 java -Xmx4g -jar FlashFry-assembly-<version_number_here>.jar \
 score \
@@ -39,7 +39,7 @@ score \
  --output myc.fasta.sites.scored \
  --scoringMetrics doench2014ontarget,doench2016cfd,dangerous,hsu2013,minot,bedannotator \
  --database ../hg38_database \
---inputAnnotationBed chromeHMM:wgEncodeAwgSegmentationChromhmmGm12878.bed \
+--inputAnnotationBed chromeHMM:wgEncodeBroadHmmGm12878HMM.bed \
 --transformPositions mapping.bed
 ```
 Here we needed to design a mapping file (`mapping.bed`) that tells FlashFry how to map the chromosomes from our FASTA file, hg38_dna, to its location within the human genome. For this to work, there has to be a one-to-one mapping of the sequences we scanned to a location in the genome. In our case this is true, and we can map hg38_dna tag to the correct region of chr8. A simple bed file named mapping.bed can be found in the [test_data folder](https://github.com/mckennalab/FlashFry/tree/master/test_data)
