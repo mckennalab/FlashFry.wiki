@@ -1,6 +1,7 @@
 
 ### index module
 
+- `tmpLocation` - where you want to put temporary files. FlashFry will clean-up after itself, but does generate a lot of intermediate files during indexing. Its best to put this somewhere you have plenty of space. 
 - `reference (required)` - the input fasta reference file you'd like to discover off-target sequences in
 - `database (required)` - the output database file to generate
 - `enzyme (optional, default to spcas9)` - which enzyme to consider when making discovering sites in the reference. Options include:
