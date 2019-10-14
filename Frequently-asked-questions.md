@@ -24,3 +24,7 @@ FlashFry tags all guides exceeding the `maximumOffTargets` threshold from the `d
 #### Should I use a masked or unmasked genome to build my database?
 
 Masking a genome obscures repetitive bases by either converting them to Ns (hard-masked) or making them lowercase (soft-masked). We recommend using an unmasked or soft-masked genome. You generally want to consider repetitive content when designing guides (you'd like to know about any off-targets within the genome), and this is not possible with hard-masked genomes. 
+
+#### Can FlashFry score existing guide libraries? 
+
+Yes! Append a PAM sequence to the protospacer sequences (such as 'GGG'; FlashFry will not score guides containing Ns), convert the library to FASTA format, use the `index` module to index your genome-of-interest for PAM sites, and follow the instructions in the `discover` and `score` modules.
