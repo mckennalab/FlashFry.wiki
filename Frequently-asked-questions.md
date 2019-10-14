@@ -17,14 +17,10 @@ The memory requirements of FlashFly are determined by the number guides you're l
 
 If the scoring metric is unable to produce a score for the specified guide it will output NA. This commonly happens when there isn't enough sequence context on either side of a guide for the on-target scoring, which can occur if the guide sits near the beginning or end of the input fasta file.
 
-#### Should I use targets marked with OVERFLOW?
+#### Should I use candidate guides marked with OVERFLOW?
 
-No. We stop accumulating statistics on those targets after we've found too many candidate off-target sites. The remaining numbers are not reliable; these targets are kept in the output as a reference, a look-up for sites you expect to find but are poor candidates.
+FlashFry tags all guides exceeding the `maximumOffTargets` threshold from the `discovery` module as "OVERFLOW". *These guides are excluded entirely from scoring and will not be included in the output scored table*. However, these guides are included in the output from the `discovery` module. For guides tagged "OVERFLOW", we stop accumulating statistics on those targets after we've found too many candidate off-target sites. The remaining numbers are not reliable; these targets are kept in the output as a reference, to identify guides that will be lost during scoring due to the "OVERFLOW" tag. 
 
 #### Should I use a masked or unmasked genome to build my database?
 
 Masking a genome obscures repetitive bases by either converting them to Ns (hard-masked) or making them lowercase (soft-masked). We recommend using an unmasked or soft-masked genome. You generally want to consider repetitive content when designing guides (you'd like to know about any off-targets within the genome), and this is not possible with hard-masked genomes. 
-
-#### How do we score the CFD from Doench 2016?
-
-The CFD scores describe how likely a guide is to cut a specific off-target, with 1 being an exact match, and 0 being no activity. It's a little unclear of the best way to combine this over a set of off-targets. For instance, if a guide edits one off-target site with a score or 0.8 and another off-target with a score of 0.2, what score do we use for the guide? We currently list the highest score -- the score from the off-target that's the most likely to be edited. It would be possible to use an aggregation score similar to the crispr.mit.edu, where all off-targets weight the overall score.
