@@ -45,7 +45,8 @@ score \
 Here we needed to design a mapping file (`mapping.bed`) that tells FlashFry how to map the chromosomes from our FASTA file, hg38_dna, to its location within the human genome. For this to work, there has to be a one-to-one mapping of the sequences we scanned to a location in the genome. In our case this is true, and we can map hg38_dna tag to the correct region of chr8. A simple bed file named mapping.bed can be found in the [test_data folder](https://github.com/mckennalab/FlashFry/tree/master/test_data)
 
 ```
-chr8    127734434       127741477       hg38_dna``
+chr8    127734434       127741477       hg38_dna```
+
 This BED file has the genome location in the standard tab-separated BED format, followed by the first space-separated chromosome name from our FASTA file, in this case, hg38_dna. With this file, our targets will all be remapped by FlashFry to their in-genome location. 
 
 ## Load up table in R and find the best candidates
