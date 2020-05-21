@@ -42,7 +42,7 @@ score \
 --inputAnnotationBed chromeHMM:wgEncodeBroadHmmGm12878HMM.bed \
 --transformPositions mapping.bed
 ```
-Here we needed to design a mapping file (`mapping.bed`) that tells FlashFry how to map the chromosomes from our FASTA file, hg38_dna, to its location within the human genome. For this to work, there has to be a one-to-one mapping of the sequences we scanned to a location in the genome. In our case this is true, and we can map hg38_dna tag to the correct region of chr8. A simple bed file named mapping.bed can be found in the [test_data folder](https://github.com/mckennalab/FlashFry/tree/master/test_data)
+Here we needed to design a mapping file (`mapping.bed`) that tells FlashFry how to map the chromosomes from our FASTA file, _hg38_dna_, to its location within the human genome. This tag (_hg38_dna_) is arbitrary, we could of called it _MYC_, _our_segment_, or anything else that we liked. There just has to be a one-to-one mapping of the sequences we scanned to a location in the genome. In our case this is true, and we can map the _hg38_dna_ tag to the correct region of chr8. A simple bed file named mapping.bed can be found in the [test_data folder](https://github.com/mckennalab/FlashFry/tree/master/test_data)
 
 ```
 chr8    127734434       127741477       hg38_dna
