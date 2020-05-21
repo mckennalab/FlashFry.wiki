@@ -48,7 +48,7 @@ Here we needed to design a mapping file (`mapping.bed`) that tells FlashFry how 
 chr8    127734434       127741477       hg38_dna
 ```
 
-This BED file has the genome location in the standard tab-separated BED format, followed by the first space-separated chromosome name from our FASTA file, in this case, hg38_dna. With this file, our targets will all be remapped by FlashFry to their in-genome location. 
+This BED file has the genome location in the standard tab-separated BED format, followed by the first space-separated chromosome name from our FASTA file, in this case, _hg38_dna_. With this file, our targets will all be remapped by FlashFry to their in-genome location. 
 
 ## Load up table in R and find the best candidates
 
