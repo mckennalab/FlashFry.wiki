@@ -1,5 +1,5 @@
 
-FlashFry requires the Java virtual machine (JVM) to run. This is on almost every system imaginable these days, so it's probably already on your machine. We've tested it with both Oracle's Java as well as using the open JVM. Other requirements include:
+FlashFry requires the Java virtual machine (JVM) to run. This is on almost every system imaginable these days, so it's probably already on your machine. We've tested it with both Oracle's Java as well as the open JVM. Other requirements include:
 
 - Your reference genome as a fasta file
 - The region you'd like to score, as a fasta file
