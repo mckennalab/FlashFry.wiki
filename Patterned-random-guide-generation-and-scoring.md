@@ -1,6 +1,6 @@
 # Generate random guides matching a set pattern
 
-This tutorial assumes you've followed the quickstart on the main page: [Quickstart](https://github.com/mckennalab/FlashFry), and indexed a real genome you want to work with, like so (for the human genome):
+This tutorial assumes you've followed the quickstart on the main page: [Quickstart](https://github.com/mckennalab/FlashFry). We're also assuming that you've indexed a real genome you want to work with, like so (for the human genome):
 
 ```
 java -Xmx6000m -jar FlashFry-assembly-<version_number_here>.jar \
