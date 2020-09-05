@@ -36,6 +36,7 @@ We can look at the output file and compare it to our design:
 --**C**-------------NGG
 CGGTCAAGTACAGCCTAGGATGG
 TCTGCTTCAAGCTCAATGAATAG
+```
 
 *** Generate matching degenerate bases
 
