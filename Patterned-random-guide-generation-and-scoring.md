@@ -1,4 +1,4 @@
-* Generate random guides matching a set pattern
+# Generate random guides matching a set pattern
 
 This tutorial assumes you've followed the quickstart on the main page: [Quickstart](https://github.com/mckennalab/FlashFry), and indexed a real genome you want to work with, like so (for the human genome):
 
@@ -13,7 +13,7 @@ index \
 
 I've recently added the ability to make patterned random guide sequences to FlashFry. This allows targets to be generated using a set pattern, specified by the [FASTA format](https://en.wikipedia.org/wiki/FASTA_format#Sequence_representation). Some examples are below:
 
-*** Generate a known base editing sequence
+### Generate a known base editing sequence
 
 Our first example will be a set of targets that can be edited by the ABEMAX construct (see the supplemental figure 8 from this paper for the editing window [here](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6126947/)). Lets say we want a C at the 5th site, and then no editable bases around this site. We want a random set of targets that generally look like this:
 
@@ -38,7 +38,7 @@ CGGTCAAGTACAGCCTAGGATGG
 TCTGCTTCAAGCTCAATGAATAG
 ```
 
-*** Generate matching degenerate bases
+### Generate matching degenerate bases
 
 Patterns can also have degenerate matching bases. For instance, if you want two Ns to match each other (be the same base every time), we can add a number after the sequence so that FlashFry 'remembers' the result. Let say we want the two sets of stars on each side of the pattern above to match, we'd update our pattern as follows:
 
@@ -57,7 +57,7 @@ GGTTCTTCGGAAGAAGCTTTTAG
 
 The first has ```GT``` on each side of the C, the second ```GA```, the third ```TT```, etc. 
 
-*** Complementary bases
+### Complementary bases
 
 Lastly, we can setup complementary bases, where these memorized bases can be complemented. For instance, if we wanted to make palindrome targets, where bases on one side of the target match the other, we can add the dash character to our memorized bases. To make a full palindrome target, we'd specify it as follows:
 
