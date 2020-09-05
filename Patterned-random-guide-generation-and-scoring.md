@@ -46,7 +46,7 @@ Patterns can also have degenerate matching bases. For instance, if you want two 
 -patterned N,N,D1,D2,C,D1,D2,N,N,N,N,N,N,N,N,N,N,N,N,N \
 ```
 
-with results that look like:
+with some example results that look like (pattern on the top):
 
 ```
 --**C**-------------NGG
