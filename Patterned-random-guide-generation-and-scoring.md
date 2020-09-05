@@ -57,7 +57,7 @@ GGTTCTTCGGAAGAAGCTTTTAG
 
 The first has ```GT``` on each side of the C, the second ```GA```, the third ```TT```, etc. 
 
-### Complementary bases
+### Designed complementary bases
 
 Lastly, we can setup complementary bases, where these memorized bases can be complemented. For instance, if we wanted to make palindrome targets, where bases on one side of the target match the other, we can add the dash character to our memorized bases. To make a full palindrome target, we'd specify it as follows:
 
