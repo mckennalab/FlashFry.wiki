@@ -41,5 +41,5 @@ A reminder that FlashFry tags all guides exceeding the `maximumOffTargets` thres
      - `PolyT` : guide sequences (subsetted from the target sequences) sequences that have four or more thymine (T) bases in a row. Could potentially terminate polIII transcription early (not an issue with other transcription approaches)
 - `minot` - Identifies the off-target with the fewest number of mismatches to the candidate guide and reports the number of times that off-targets with an equal number of mismatches appear in the genome (For example, `basesDiffToClosestHit` = 1 and `closestHitCount` = 12)  
 - `0-1-2-3-4_mismatch` - Lists the number of detected off-targets with N number of mismatches
-
 - `reciprocalofftargets` - mark guides within the target region that are a good off-target to one-another. This can lead to large deletion drop-out, which can confound results
+- `folding` - Calculate the free energy of the guide associated with this target. If you'd like to see the free energy for shorter guides, you can specify the parameter `-shortestGuideEnergy` which will add columns for each guide of length `shortestGuideEnergy` to the full length. For instance `-shortestGuideEnergy 17` with Cas9 will generate free energy calculations for guides of length 17, 18, 19, and 20 bases.
