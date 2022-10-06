@@ -9,7 +9,13 @@ In this mini-tutorial, we'll generate some random CRISPR sequences, and score th
 
 ## Index your genome
 
-First, you'll want to index a copy of the human genome. We'll be working with `hg38.fa`. This takes about an hour and a half on my Google cloud instance to make the index. In the rest of this tutorial we'll use FlashFry version 1.8.3, but this should work for this version (and future versions) of FlashFry, or at least look really similar. 
+First, you'll want to index a copy of the human genome. We'll be working with `hg38.fa`. This takes about an hour and a half on my Google cloud instance to make the index. In the rest of this tutorial, we'll use FlashFry version 1.8.3, but this should work for this version (and future versions) of FlashFry, or at least look really similar. 
+
+First, make a temporary directory to use for this run. Something like :
+```
+mkdir ./tmp
+```
+Then using your downloaded version of FlashFry, make the index:
 
 ```
 java -Xmx6000m -jar FlashFry-assembly-<version>.jar \
@@ -19,6 +25,12 @@ index \
 --reference hg38.fa \
 --enzyme spcas9ngg
 ```
+Lastly if things look good, remove the tmp dir:
+
+```
+rm -r ./tmp
+```
+
 
 ## Generate random sequences
 Now we need random guides that we can score. We can do this using the using FlashFry's random generator function. Here we'll generate 5000 random sequences, which should be plenty for most applications. We'll add 10 bases of random sequence context on each side (which is required for some on-target scoring metrics), and we'll exclude generated sequences that contain more than one PAM (--onlyUnidirectional):
